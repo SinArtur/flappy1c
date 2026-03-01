@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <title>1C Flappy TWA</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="game-frame" aria-label="Flappy 1C game field">
+        <canvas id="gameCanvas" width="360" height="640"></canvas>
+
+        <div id="overlayStart" class="overlay visible">
+          <h1>1C Flappy</h1>
+          <p>Tap / Click / Space to jump</p>
+          <button id="startBtn" type="button">Tap to Start</button>
+        </div>
+
+        <div id="hud" class="hud">
+          <span>Score: <strong id="scoreValue">0</strong></span>
+        </div>
+
+        <div id="overlayGameOver" class="overlay">
+          <h2>смерть в нищите</h2>
+          <p>Your score: <strong id="finalScore">0</strong></p>
+          <button id="restartBtn" type="button">Restart</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script>
+      window.APP_CONFIG = window.APP_CONFIG || {};
+      window.APP_CONFIG.apiBaseUrl = window.APP_CONFIG.apiBaseUrl || "";
+    </script>
+    <script src="game.js"></script>
+  </body>
+</html>

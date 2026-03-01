@@ -1,0 +1,28 @@
+name: twa-game
+
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: twa-backend
+    env_file:
+      - ./backend/.env
+    volumes:
+      - backend_data:/app/data
+    expose:
+      - "8000"
+    restart: unless-stopped
+
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    container_name: twa-web
+    depends_on:
+      - backend
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+
+volumes:
+  backend_data:
